@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  password            String
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  // --- Campos para el Flujo de Onboarding ---
+  onboardingStatus    String    @default("PENDING_EMAIL_VERIFICATION") // PENDING_EMAIL_VERIFICATION, PENDING_IDENTITY, PENDING_DOCUMENTS, PENDING_LEGAL, ACTIVE, REJECTED
+  identityVerifiedAt  DateTime?
+  documentsVerifiedAt DateTime?
+  legalAcceptedAt     DateTime?
+}
